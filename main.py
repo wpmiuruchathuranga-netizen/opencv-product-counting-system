@@ -25,5 +25,11 @@ cv2.namedWindow("Blurred Image",cv2.WINDOW_NORMAL)
 cv2.resizeWindow("Blurred Image",800,600)
 cv2.imshow("Blurred Image",blurred)
 
+ret, thresh = cv2.threshold(blurred, 150, 255, cv2.THRESH_BINARY_INV)
+
+cv2.namedWindow("Binary Image", cv2.WINDOW_NORMAL)
+cv2.resizeWindow("Binary Image", 800, 600)
+cv2.imshow("Binary Image", thresh)
+
 cv2.waitKey(0)
 cv2.destroyAllWindows()
