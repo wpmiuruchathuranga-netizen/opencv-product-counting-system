@@ -63,6 +63,14 @@ cv2.namedWindow("Closed Image", cv2.WINDOW_NORMAL)
 cv2.resizeWindow("Closed Image", 800, 600)
 cv2.imshow("Closed Image", closed)
 
+contours, hierarchy = cv2.findContours(
+    closed,
+    cv2.RETR_EXTERNAL,
+    cv2.CHAIN_APPROX_SIMPLE
+)
+
+print("Detected contours:", len(contours))
+
 
 # Wait for a keyboard input
 cv2.waitKey(0)
