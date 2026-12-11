@@ -72,6 +72,21 @@ contours, hierarchy = cv2.findContours(
 print("Detected contours:", len(contours))
 
 
+## Find the area of each contour and print it to remove unwanted small contours
+'''for contour in contours:
+    area = cv2.contourArea(contour)
+    print("Contour area:", area) '''
+
+count = 0
+
+for contour in contours:
+    area = cv2.contourArea(contour)
+
+    if area > 10000:
+        count = count + 1
+
+print("Total coins:", count)
+
 # Wait for a keyboard input
 cv2.waitKey(0)
 
