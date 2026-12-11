@@ -1,1 +1,2 @@
-pip freeze > requirements.txt
+numpy==2.5.5
+opencv-python==5.1.0.95

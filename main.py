@@ -123,5 +123,7 @@ cv2.imshow("Detected Coins", result)
 # Wait for a keyboard input
 cv2.waitKey(0)
 
+cv2.imwrite("sample_output.jpg", result)
+
 # Close all windows
 cv2.destroyAllWindows()
