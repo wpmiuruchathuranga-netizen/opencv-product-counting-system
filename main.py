@@ -63,6 +63,8 @@ cv2.namedWindow("Closed Image", cv2.WINDOW_NORMAL)
 cv2.resizeWindow("Closed Image", 800, 600)
 cv2.imshow("Closed Image", closed)
 
+
+# Step 7 - Find contours
 contours, hierarchy = cv2.findContours(
     closed,
     cv2.RETR_EXTERNAL,
@@ -72,10 +74,8 @@ contours, hierarchy = cv2.findContours(
 print("Detected contours:", len(contours))
 
 
-## Find the area of each contour and print it to remove unwanted small contours
-'''for contour in contours:
-    area = cv2.contourArea(contour)
-    print("Contour area:", area) '''
+# Step 8 - Filter contours and count coins
+result = image.copy()
 
 count = 0
 
@@ -85,7 +85,40 @@ for contour in contours:
     if area > 10000:
         count = count + 1
 
+        # Step 9 - Calculate bounding box coordinates
+        x, y, w, h = cv2.boundingRect(contour)
+
+        # Draw green bounding box
+        cv2.rectangle(
+            result,
+            (x, y),
+            (x+w, y+h),
+            (0, 255, 0),
+            5
+        )
+
+        print(x, y, w, h)
+
+
+# Step 10 - Display the final coin count
+cv2.putText(
+    result,
+    f"Total Coins: {count}",
+    (50, 100),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    3,
+    (0, 255, 0),
+    5
+)
+
 print("Total coins:", count)
+
+
+# Display final result
+cv2.namedWindow("Detected Coins", cv2.WINDOW_NORMAL)
+cv2.resizeWindow("Detected Coins", 800, 600)
+cv2.imshow("Detected Coins", result)
+
 
 # Wait for a keyboard input
 cv2.waitKey(0)
