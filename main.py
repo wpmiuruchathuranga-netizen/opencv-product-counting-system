@@ -1,35 +1,71 @@
 import cv2
-image =cv2.imread("images/products.jpg")
+import numpy as np
+
+# Step 1 - Load the original image
+image = cv2.imread("images/products.jpg")
 
 if image is None:
     print("Could not read the image.")
     exit()
 
-gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-
-
-#Display Original Image    
+# Display Original Image
 cv2.namedWindow("Original Image", cv2.WINDOW_NORMAL)
 cv2.resizeWindow("Original Image", 800, 600)
-cv2.imshow("Original Image",image)
+cv2.imshow("Original Image", image)
 
-#Display GrayScale Image
-cv2.namedWindow("GrayScale Image",cv2.WINDOW_NORMAL)
-cv2.resizeWindow("GrayScale Image",800,600)
-cv2.imshow("GrayScale Image",gray)
 
+# Step 2 - Convert to grayscale
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+cv2.namedWindow("GrayScale Image", cv2.WINDOW_NORMAL)
+cv2.resizeWindow("GrayScale Image", 800, 600)
+cv2.imshow("GrayScale Image", gray)
+
+
+# Step 3 - Apply Gaussian Blur
 blurred = cv2.GaussianBlur(gray, (21, 21), 0)
 
+cv2.namedWindow("Blurred Image", cv2.WINDOW_NORMAL)
+cv2.resizeWindow("Blurred Image", 800, 600)
+cv2.imshow("Blurred Image", blurred)
 
-cv2.namedWindow("Blurred Image",cv2.WINDOW_NORMAL)
-cv2.resizeWindow("Blurred Image",800,600)
-cv2.imshow("Blurred Image",blurred)
 
-ret, thresh = cv2.threshold(blurred, 150, 255, cv2.THRESH_BINARY_INV)
+# Step 4 - Apply inverse binary thresholding
+ret, thresh = cv2.threshold(
+    blurred, 150, 255, cv2.THRESH_BINARY_INV
+)
 
 cv2.namedWindow("Binary Image", cv2.WINDOW_NORMAL)
 cv2.resizeWindow("Binary Image", 800, 600)
 cv2.imshow("Binary Image", thresh)
 
+
+# Step 5 - Opening (Remove white noise)
+opening_kernel = np.ones((9, 9), np.uint8)
+
+opened = cv2.morphologyEx(
+    thresh, cv2.MORPH_OPEN, opening_kernel
+)
+
+cv2.namedWindow("Opened Image", cv2.WINDOW_NORMAL)
+cv2.resizeWindow("Opened Image", 800, 600)
+cv2.imshow("Opened Image", opened)
+
+
+# Step 6 - Closing (Fill black holes)
+closing_kernel = np.ones((21, 21), np.uint8)
+
+closed = cv2.morphologyEx(
+    opened, cv2.MORPH_CLOSE, closing_kernel
+)
+
+cv2.namedWindow("Closed Image", cv2.WINDOW_NORMAL)
+cv2.resizeWindow("Closed Image", 800, 600)
+cv2.imshow("Closed Image", closed)
+
+
+# Wait for a keyboard input
 cv2.waitKey(0)
+
+# Close all windows
 cv2.destroyAllWindows()
